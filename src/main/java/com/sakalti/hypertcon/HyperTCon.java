@@ -1,3 +1,4 @@
+
 package com.sakalti.hypertcon;
 
 import net.minecraft.core.registries.Registries;
@@ -35,7 +36,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Locale;
-import java.util.Map;
 
 @Mod(HyperTCon.MODID)
 public class HyperTCon {
@@ -73,11 +73,6 @@ public class HyperTCon {
             0xF4F0FF
     };
 
-    /*
-     * Minecraftのダメージ値はfloatです。
-     * Violediumはfloatの最大有限値を使用します。
-     * Supremiumは数値ダメージではなく即死処理です。
-     */
     public static final float[] DAMAGE_VALUES = {
             40.0F,
             600.0F,
@@ -100,6 +95,46 @@ public class HyperTCon {
             36000
     };
 
+    // =====================================================
+    // Items
+    // =====================================================
+
+    public static final RegistryObject<Item>[] INGOTS =
+            createItemArray("ingot");
+
+    public static final RegistryObject<Item>[] NUGGETS =
+            createItemArray("nugget");
+
+    public static final RegistryObject<Item>[] CHUNKS =
+            createItemArray("chunk");
+
+    public static final RegistryObject<Item>[] STAR_CHUNKS =
+            createItemArray("star_chunk");
+
+    // =====================================================
+    // Blocks
+    // =====================================================
+
+    public static final RegistryObject<Block>[] STORAGE_BLOCKS =
+            createBlockArray("block");
+
+    public static final RegistryObject<Block>[] ORES =
+            createOreArray();
+
+    // =====================================================
+    // Block Items
+    // =====================================================
+
+    public static final RegistryObject<Item>[] BLOCK_ITEMS =
+            createBlockItemArray(STORAGE_BLOCKS);
+
+    public static final RegistryObject<Item>[] ORE_ITEMS =
+            createBlockItemArray(ORES);
+
+    // =====================================================
+    // Creative Tab
+    // =====================================================
+
     public static final RegistryObject<CreativeModeTab> HYPER_TCON_TAB =
             CREATIVE_TABS.register("hyper_tcon",
                     () -> CreativeModeTab.builder()
@@ -107,6 +142,7 @@ public class HyperTCon {
                                     "itemGroup.hyper_tcon"))
                             .icon(() -> INGOTS[0].get().getDefaultInstance())
                             .displayItems((parameters, output) -> {
+
                                 for (RegistryObject<Item> item : INGOTS) {
                                     output.accept(item.get());
                                 }
@@ -134,16 +170,9 @@ public class HyperTCon {
                             .build()
             );
 
-    public static final RegistryObject<Item>[] INGOTS = createItemArray("ingot");
-    public static final RegistryObject<Item>[] NUGGETS = createItemArray("nugget");
-    public static final RegistryObject<Item>[] CHUNKS = createItemArray("chunk");
-    public static final RegistryObject<Item>[] STAR_CHUNKS = createItemArray("star_chunk");
-
-    public static final RegistryObject<Block>[] STORAGE_BLOCKS = createBlockArray("block");
-    public static final RegistryObject<Block>[] ORES = createOreArray();
-
-    public static final RegistryObject<Item>[] BLOCK_ITEMS = createBlockItemArray(STORAGE_BLOCKS);
-    public static final RegistryObject<Item>[] ORE_ITEMS = createBlockItemArray(ORES);
+    // =====================================================
+    // Persistent Data Keys
+    // =====================================================
 
     private static final String SUPREMIUM_KILL_MARKER =
             "hyper_tcon_supremium_kill";
@@ -151,18 +180,24 @@ public class HyperTCon {
     private static final String ARMOR_MARKER =
             "hyper_tcon_supremium_armor";
 
-    private static final String ORIGINAL_INVULNERABLE_MARKER =
-            "hyper_tcon_original_invulnerable";
+    // =====================================================
+    // Registration Helpers
+    // =====================================================
 
     @SuppressWarnings("unchecked")
     private static RegistryObject<Item>[] createItemArray(String suffix) {
-        RegistryObject<Item>[] result = new RegistryObject[MATERIALS.length];
+
+        RegistryObject<Item>[] result =
+                new RegistryObject[MATERIALS.length];
 
         for (int i = 0; i < MATERIALS.length; i++) {
+
             String material = MATERIALS[i];
 
-            result[i] = ITEMS.register(material + "_" + suffix,
-                    () -> new Item(new Item.Properties()));
+            result[i] = ITEMS.register(
+                    material + "_" + suffix,
+                    () -> new Item(new Item.Properties())
+            );
         }
 
         return result;
@@ -170,16 +205,23 @@ public class HyperTCon {
 
     @SuppressWarnings("unchecked")
     private static RegistryObject<Block>[] createBlockArray(String suffix) {
-        RegistryObject<Block>[] result = new RegistryObject[MATERIALS.length];
+
+        RegistryObject<Block>[] result =
+                new RegistryObject[MATERIALS.length];
 
         for (int i = 0; i < MATERIALS.length; i++) {
+
             String material = MATERIALS[i];
 
-            result[i] = BLOCKS.register(material + "_" + suffix,
-                    () -> new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.METAL)
-                            .strength(8.0F, 1200.0F)
-                            .requiresCorrectToolForDrops()));
+            result[i] = BLOCKS.register(
+                    material + "_" + suffix,
+                    () -> new Block(
+                            BlockBehaviour.Properties.of()
+                                    .mapColor(MapColor.METAL)
+                                    .strength(8.0F, 1200.0F)
+                                    .requiresCorrectToolForDrops()
+                    )
+            );
         }
 
         return result;
@@ -187,16 +229,23 @@ public class HyperTCon {
 
     @SuppressWarnings("unchecked")
     private static RegistryObject<Block>[] createOreArray() {
-        RegistryObject<Block>[] result = new RegistryObject[MATERIALS.length];
+
+        RegistryObject<Block>[] result =
+                new RegistryObject[MATERIALS.length];
 
         for (int i = 0; i < MATERIALS.length; i++) {
+
             String material = MATERIALS[i];
 
-            result[i] = BLOCKS.register(material + "_ore",
-                    () -> new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.STONE)
-                            .strength(6.0F, 1200.0F)
-                            .requiresCorrectToolForDrops()));
+            result[i] = BLOCKS.register(
+                    material + "_ore",
+                    () -> new Block(
+                            BlockBehaviour.Properties.of()
+                                    .mapColor(MapColor.STONE)
+                                    .strength(6.0F, 1200.0F)
+                                    .requiresCorrectToolForDrops()
+                    )
+            );
         }
 
         return result;
@@ -206,9 +255,11 @@ public class HyperTCon {
     private static RegistryObject<Item>[] createBlockItemArray(
             RegistryObject<Block>[] blocks) {
 
-        RegistryObject<Item>[] result = new RegistryObject[blocks.length];
+        RegistryObject<Item>[] result =
+                new RegistryObject[blocks.length];
 
         for (int i = 0; i < blocks.length; i++) {
+
             final int index = i;
 
             String name;
@@ -219,15 +270,26 @@ public class HyperTCon {
                 name = MATERIALS[i] + "_ore";
             }
 
-            result[index] = ITEMS.register(name,
-                    () -> new BlockItem(blocks[index].get(), new Item.Properties()));
+            result[index] = ITEMS.register(
+                    name,
+                    () -> new BlockItem(
+                            blocks[index].get(),
+                            new Item.Properties()
+                    )
+            );
         }
 
         return result;
     }
 
+    // =====================================================
+    // Constructor
+    // =====================================================
+
     public HyperTCon() {
-        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        IEventBus modBus =
+                FMLJavaModLoadingContext.get().getModEventBus();
 
         ITEMS.register(modBus);
         BLOCKS.register(modBus);
@@ -242,27 +304,29 @@ public class HyperTCon {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
+
         event.enqueueWork(HyperMiningTiers::register);
     }
 
-    /*
-     * アイテムの素材識別
-     *
-     * 登録名とNBTの両方を確認します。
-     * TConのToolStack内部の素材情報を直接解析する処理ではありません。
-     * TCon製ツールのNBT構造が異なる場合は、TCon APIに合わせた識別処理が必要です。
-     */
+    // =====================================================
+    // Material Identification
+    // =====================================================
+
     public static int materialTier(ItemStack stack) {
+
         if (stack == null || stack.isEmpty()) {
             return -1;
         }
 
-        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation id =
+                ForgeRegistries.ITEMS.getKey(stack.getItem());
 
         if (id != null && MODID.equals(id.getNamespace())) {
+
             String path = id.getPath();
 
             for (int i = 0; i < MATERIALS.length; i++) {
+
                 if (path.contains(MATERIALS[i])) {
                     return i;
                 }
@@ -272,6 +336,7 @@ public class HyperTCon {
         CompoundTag tag = stack.getTag();
 
         if (tag != null) {
+
             int tier = findMaterialInTag(tag);
 
             if (tier >= 0) {
@@ -283,17 +348,22 @@ public class HyperTCon {
     }
 
     private static int findMaterialInTag(Tag tag) {
+
         if (tag instanceof CompoundTag compound) {
+
             for (String key : compound.getAllKeys()) {
+
                 String lower = key.toLowerCase(Locale.ROOT);
 
                 for (int i = 0; i < MATERIALS.length; i++) {
+
                     if (lower.contains(MATERIALS[i])) {
                         return i;
                     }
                 }
 
-                int result = findMaterialInTag(compound.get(key));
+                int result =
+                        findMaterialInTag(compound.get(key));
 
                 if (result >= 0) {
                     return result;
@@ -302,8 +372,11 @@ public class HyperTCon {
         }
 
         if (tag instanceof ListTag list) {
+
             for (int i = 0; i < list.size(); i++) {
-                int result = findMaterialInTag(list.get(i));
+
+                int result =
+                        findMaterialInTag(list.get(i));
 
                 if (result >= 0) {
                     return result;
@@ -312,11 +385,15 @@ public class HyperTCon {
         }
 
         if (tag instanceof net.minecraft.nbt.StringTag stringTag) {
-            String value = stringTag.getAsString().toLowerCase(Locale.ROOT);
+
+            String value =
+                    stringTag.getAsString().toLowerCase(Locale.ROOT);
 
             for (int i = 0; i < MATERIALS.length; i++) {
+
                 if (value.contains(MODID + ":" + MATERIALS[i])
                         || value.contains(MATERIALS[i])) {
+
                     return i;
                 }
             }
@@ -325,7 +402,12 @@ public class HyperTCon {
         return -1;
     }
 
+    // =====================================================
+    // Attacker Identification
+    // =====================================================
+
     private static Player findPlayer(DamageSource source) {
+
         Entity attacker = source.getEntity();
 
         if (attacker instanceof Player player) {
@@ -338,7 +420,9 @@ public class HyperTCon {
             return player;
         }
 
-        if (direct != null && direct.getOwner() instanceof Player player) {
+        if (direct != null
+                && direct.getOwner() instanceof Player player) {
+
             return player;
         }
 
@@ -346,24 +430,34 @@ public class HyperTCon {
     }
 
     public static int attackerTier(DamageSource source) {
+
         Player player = findPlayer(source);
 
         if (player == null) {
             return -1;
         }
 
-        int mainHandTier = materialTier(player.getMainHandItem());
-        int offHandTier = materialTier(player.getOffhandItem());
+        int mainHandTier =
+                materialTier(player.getMainHandItem());
+
+        int offHandTier =
+                materialTier(player.getOffhandItem());
 
         return Math.max(mainHandTier, offHandTier);
     }
 
+    // =====================================================
+    // Supremium Armor
+    // =====================================================
+
     private static boolean isSupremiumArmorPiece(ItemStack stack) {
+
         if (stack.isEmpty()) {
             return false;
         }
 
-        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation id =
+                ForgeRegistries.ITEMS.getKey(stack.getItem());
 
         if (id == null) {
             return false;
@@ -379,10 +473,13 @@ public class HyperTCon {
                 || path.contains("armor"));
     }
 
-    public static boolean hasFullSupremiumArmor(LivingEntity entity) {
+    public static boolean hasFullSupremiumArmor(
+            LivingEntity entity) {
+
         int count = 0;
 
         for (ItemStack stack : entity.getArmorSlots()) {
+
             if (isSupremiumArmorPiece(stack)) {
                 count++;
             }
@@ -391,28 +488,22 @@ public class HyperTCon {
         return count >= 4;
     }
 
-    private static void protectWithSupremium(LivingEntity entity) {
-        if (!hasFullSupremiumArmor(entity)) {
-            return;
-        }
+    private static boolean isSupremiumProtected(
+            LivingEntity entity) {
 
-        entity.getPersistentData().putBoolean(ARMOR_MARKER, true);
-
-        entity.setHealth(entity.getMaxHealth());
-
-        if (entity.getHealth() < entity.getMaxHealth()) {
-            entity.setHealth(entity.getMaxHealth());
-        }
-
-        entity.removeAllEffects();
-    }
-
-    private static boolean isSupremiumProtected(LivingEntity entity) {
         return hasFullSupremiumArmor(entity)
-                || entity.getPersistentData().getBoolean(ARMOR_MARKER);
+                || entity.getPersistentData()
+                .getBoolean(ARMOR_MARKER);
     }
 
-    private static void applyTierEffects(LivingEntity target, int tier) {
+    // =====================================================
+    // Tier Effects
+    // =====================================================
+
+    private static void applyTierEffects(
+            LivingEntity target,
+            int tier) {
+
         if (tier < 0 || tier >= MATERIALS.length) {
             return;
         }
@@ -420,17 +511,20 @@ public class HyperTCon {
         HyperEffects.apply(target, tier, 240 + tier * 240);
     }
 
-    /*
-     * 通常ダメージの受付段階。
-     * Supremium防具は通常の攻撃・ダメージイベントを無効化します。
-     */
+    // =====================================================
+    // Attack Event
+    // =====================================================
+
     @SubscribeEvent
     public void onLivingAttack(LivingAttackEvent event) {
+
         LivingEntity target = event.getEntity();
 
         if (isSupremiumProtected(target)) {
+
             event.setCanceled(true);
             target.setHealth(target.getMaxHealth());
+
             return;
         }
 
@@ -441,16 +535,20 @@ public class HyperTCon {
         }
     }
 
-    /*
-     * ダメージ量の変更とSupremium武器の即死処理。
-     */
+    // =====================================================
+    // Hurt Event
+    // =====================================================
+
     @SubscribeEvent
     public void onLivingHurt(LivingHurtEvent event) {
+
         LivingEntity target = event.getEntity();
 
         if (isSupremiumProtected(target)) {
+
             event.setCanceled(true);
             target.setHealth(target.getMaxHealth());
+
             return;
         }
 
@@ -462,72 +560,93 @@ public class HyperTCon {
 
         applyTierEffects(target, tier);
 
+        // Supremium: Instant Kill
         if (tier == 7) {
-            target.getPersistentData().putBoolean(SUPREMIUM_KILL_MARKER, true);
+
+            target.getPersistentData().putBoolean(
+                    SUPREMIUM_KILL_MARKER,
+                    true
+            );
+
             event.setAmount(Float.MAX_VALUE);
             target.setHealth(0.0F);
+
             return;
         }
 
-        event.setAmount(Math.max(event.getAmount(), DAMAGE_VALUES[tier]));
+        event.setAmount(
+                Math.max(event.getAmount(), DAMAGE_VALUES[tier])
+        );
 
         if (tier >= 4) {
             target.invulnerableTime = 0;
         }
     }
 
-    /*
-     * 最終ダメージ段階でもSupremium防具を保護します。
-     */
+    // =====================================================
+    // Damage Event
+    // =====================================================
+
     @SubscribeEvent
     public void onLivingDamage(LivingDamageEvent event) {
+
         LivingEntity target = event.getEntity();
 
         if (isSupremiumProtected(target)) {
+
             event.setCanceled(true);
             target.setHealth(target.getMaxHealth());
         }
     }
 
-    /*
-     * 死亡イベントでもSupremium防具を保護します。
-     */
+    // =====================================================
+    // Death Event
+    // =====================================================
+
     @SubscribeEvent
     public void onLivingDeath(LivingDeathEvent event) {
+
         LivingEntity target = event.getEntity();
 
         if (isSupremiumProtected(target)) {
+
             event.setCanceled(true);
             target.setHealth(target.getMaxHealth());
         }
     }
 
-    /*
-     * Supremium武器で倒したエンティティのドロップを維持します。
-     *
-     * ドロップ一覧は変更せず、死亡処理後にエンティティを破棄します。
-     * 他MOD独自の死亡処理や復活処理まで完全に制御できるものではありません。
-     */
+    // =====================================================
+    // Drops Event
+    // =====================================================
+
     @SubscribeEvent
     public void onLivingDrops(LivingDropsEvent event) {
+
         LivingEntity target = event.getEntity();
 
-        if (!target.getPersistentData().getBoolean(SUPREMIUM_KILL_MARKER)) {
+        if (!target.getPersistentData().getBoolean(
+                SUPREMIUM_KILL_MARKER)) {
+
             return;
         }
 
-        target.getPersistentData().remove(SUPREMIUM_KILL_MARKER);
+        target.getPersistentData().remove(
+                SUPREMIUM_KILL_MARKER
+        );
 
         if (target.level() instanceof ServerLevel serverLevel) {
+
             serverLevel.getServer().execute(target::discard);
         }
     }
 
-    /*
-     * 防具装着中のHP維持。
-     */
+    // =====================================================
+    // Living Tick Event
+    // =====================================================
+
     @SubscribeEvent
     public void onLivingTick(LivingEvent.LivingTickEvent event) {
+
         LivingEntity entity = event.getEntity();
 
         if (entity.level().isClientSide) {
@@ -535,14 +654,21 @@ public class HyperTCon {
         }
 
         if (hasFullSupremiumArmor(entity)) {
-            entity.getPersistentData().putBoolean(ARMOR_MARKER, true);
+
+            entity.getPersistentData().putBoolean(
+                    ARMOR_MARKER,
+                    true
+            );
 
             if (entity.getHealth() < entity.getMaxHealth()) {
+
                 entity.setHealth(entity.getMaxHealth());
             }
 
             entity.removeAllEffects();
+
         } else {
+
             entity.getPersistentData().remove(ARMOR_MARKER);
         }
     }
