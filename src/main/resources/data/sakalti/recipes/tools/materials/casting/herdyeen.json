@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "amount": 100,
-    "name": "sakalti:herdyeen"
-  },
-  "temperature": 1400,
-  "output": "sakalti:herdyeen"
-}

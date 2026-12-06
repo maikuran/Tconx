@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "amount": 100,
-    "name": "sakalti:seiren"
-  },
-  "temperature": 2700,
-  "output": "sakalti:seiren"
-}

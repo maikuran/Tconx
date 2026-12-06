@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "amount": 100,
-    "name": "sakalti:stannoidea"
-  },
-  "temperature": 3200,
-  "output": "sakalti:stannoidea"
-}

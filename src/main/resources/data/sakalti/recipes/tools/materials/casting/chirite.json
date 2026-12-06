@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "amount": 100,
-    "name": "sakalti:chirite"
-  },
-  "temperature": 900,
-  "output": "sakalti:chirite"
-}

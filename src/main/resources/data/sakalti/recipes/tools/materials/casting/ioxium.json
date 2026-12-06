@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "amount": 100,
-    "name": "sakalti:ioxium"
-  },
-  "temperature": 1800,
-  "output": "sakalti:ioxium"
-}

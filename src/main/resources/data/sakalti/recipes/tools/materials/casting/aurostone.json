@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "name": "sakalti:aurostone",
-    "amount": 100
-  },
-  "temperature": 2300,
-  "output": "sakalti:aurostone"
-}

@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "amount": 100,
-    "name": "sakalti:coral"
-  },
-  "temperature": 2200,
-  "output": "sakalti:coral"
-}
