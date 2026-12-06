@@ -3,7 +3,7 @@ name: Unzip Build16 and commit
 on:
   push:
     branches:
-      - hypertcon
+      - hyper
   workflow_dispatch:
 
 permissions:
