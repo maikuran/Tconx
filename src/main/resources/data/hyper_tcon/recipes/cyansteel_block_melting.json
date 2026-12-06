@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:cyansteel_block" },
+  "time": 180,
+  "result": { "fluid": "hyper_tcon:molten_cyansteel", "amount": 810 },
+  "temperature": 14000
+}

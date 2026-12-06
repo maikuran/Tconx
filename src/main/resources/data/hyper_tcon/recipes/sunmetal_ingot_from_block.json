@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hyper_tcon:sunmetal_block"
+    }
+  ],
+  "result": {
+    "item": "hyper_tcon:sunmetal_ingot",
+    "count": 9
+  }
+}

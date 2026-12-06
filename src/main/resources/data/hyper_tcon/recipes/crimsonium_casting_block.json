@@ -1,0 +1,6 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": { "fluid": "hyper_tcon:molten_crimsonium", "amount": 810 },
+  "cooling_time": 240,
+  "result": { "item": "hyper_tcon:crimsonium_block" }
+}

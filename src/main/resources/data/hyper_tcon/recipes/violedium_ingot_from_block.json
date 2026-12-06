@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hyper_tcon:violedium_block"
+    }
+  ],
+  "result": {
+    "item": "hyper_tcon:violedium_ingot",
+    "count": 9
+  }
+}

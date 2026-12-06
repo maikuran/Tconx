@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "hyper_tcon:crimsonium_ore"
+  },
+  "time": 120,
+  "result": {
+    "fluid": "hyper_tcon:molten_crimsonium",
+    "amount": 180
+  },
+  "temperature": 1450
+}

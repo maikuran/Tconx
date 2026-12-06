@@ -1,0 +1,6 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": { "fluid": "hyper_tcon:molten_crimsonium", "amount": 90 },
+  "temperature": 1450,
+  "output": "hyper_tcon:crimsonium"
+}

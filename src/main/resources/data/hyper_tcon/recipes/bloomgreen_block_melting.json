@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:bloomgreen_block" },
+  "time": 180,
+  "result": { "fluid": "hyper_tcon:molten_bloomgreen", "amount": 810 },
+  "temperature": 9000
+}

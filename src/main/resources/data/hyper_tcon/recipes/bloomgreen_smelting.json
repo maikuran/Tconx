@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hyper_tcon:bloomgreen_ore"
+  },
+  "result": "hyper_tcon:bloomgreen_ingot",
+  "experience": 14.0,
+  "cookingtime": 200
+}

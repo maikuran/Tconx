@@ -1,0 +1,6 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": { "fluid": "hyper_tcon:molten_violedium", "amount": 90 },
+  "temperature": 30000,
+  "output": "hyper_tcon:violedium"
+}

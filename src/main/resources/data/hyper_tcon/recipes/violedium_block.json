@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "hyper_tcon:violedium_ingot"
+    }
+  },
+  "result": {
+    "item": "hyper_tcon:violedium_block",
+    "count": 1
+  }
+}

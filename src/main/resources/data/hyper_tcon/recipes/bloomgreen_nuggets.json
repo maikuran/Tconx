@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hyper_tcon:bloomgreen_ingot"
+    }
+  ],
+  "result": {
+    "item": "hyper_tcon:bloomgreen_nugget",
+    "count": 9
+  }
+}

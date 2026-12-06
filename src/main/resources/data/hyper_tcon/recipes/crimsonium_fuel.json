@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:melting_fuel",
+  "fluid": {
+    "fluid": "hyper_tcon:molten_crimsonium",
+    "amount": 50
+  },
+  "duration": 2400,
+  "temperature": 2700,
+  "rate": 10
+}

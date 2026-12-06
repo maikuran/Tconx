@@ -1,0 +1,6 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "hyper_tcon:xanthica",
+  "temperature": 5200,
+  "result": { "fluid": "hyper_tcon:molten_xanthica", "amount": 90 }
+}

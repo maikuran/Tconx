@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": { "item": "tconstruct:ingot_cast" },
+  "cast_consumed": false,
+  "fluid": { "fluid": "hyper_tcon:molten_sunmetal", "amount": 90 },
+  "cooling_time": 80,
+  "result": { "item": "hyper_tcon:sunmetal_ingot" }
+}

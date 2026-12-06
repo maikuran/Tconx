@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hyper_tcon:supremium_ore"
+  },
+  "result": "hyper_tcon:supremium_ingot",
+  "experience": 22.0,
+  "cookingtime": 100
+}

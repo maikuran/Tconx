@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:melting_fuel",
+  "fluid": {
+    "fluid": "hyper_tcon:molten_cyansteel",
+    "amount": 50
+  },
+  "duration": 9600,
+  "temperature": 22000,
+  "rate": 30
+}

@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:melting_fuel",
+  "fluid": {
+    "fluid": "hyper_tcon:molten_xanthica",
+    "amount": 50
+  },
+  "duration": 6000,
+  "temperature": 9000,
+  "rate": 20
+}

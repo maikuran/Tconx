@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:xanthica_chunk" },
+  "time": 120,
+  "result": { "fluid": "hyper_tcon:molten_xanthica", "amount": 90 },
+  "temperature": 5200
+}

@@ -1,0 +1,6 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": { "fluid": "hyper_tcon:molten_bloomgreen", "amount": 90 },
+  "temperature": 9000,
+  "output": "hyper_tcon:bloomgreen"
+}

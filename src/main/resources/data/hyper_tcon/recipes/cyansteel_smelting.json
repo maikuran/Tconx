@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hyper_tcon:cyansteel_ore"
+  },
+  "result": "hyper_tcon:cyansteel_ingot",
+  "experience": 16.0,
+  "cookingtime": 200
+}

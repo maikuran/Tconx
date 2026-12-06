@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:supremium_ingot" },
+  "time": 80,
+  "result": { "fluid": "hyper_tcon:molten_supremium", "amount": 90 },
+  "temperature": 36000
+}

@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "hyper_tcon:crimsonium_ingot"
+  },
+  "value": 1,
+  "material": "hyper_tcon:crimsonium"
+}

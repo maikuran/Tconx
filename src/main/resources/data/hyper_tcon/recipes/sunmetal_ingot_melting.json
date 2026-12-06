@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:sunmetal_ingot" },
+  "time": 80,
+  "result": { "fluid": "hyper_tcon:molten_sunmetal", "amount": 90 },
+  "temperature": 2700
+}

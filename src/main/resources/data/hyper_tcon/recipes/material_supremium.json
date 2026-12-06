@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "hyper_tcon:supremium_ingot"
+  },
+  "value": 1,
+  "material": "hyper_tcon:supremium"
+}

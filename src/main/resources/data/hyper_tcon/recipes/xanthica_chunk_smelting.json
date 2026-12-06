@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": { "item": "hyper_tcon:xanthica_chunk" },
+  "result": "hyper_tcon:xanthica_ingot",
+  "experience": 4.0,
+  "cookingtime": 160
+}

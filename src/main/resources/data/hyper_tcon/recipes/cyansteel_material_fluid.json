@@ -1,0 +1,6 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": { "fluid": "hyper_tcon:molten_cyansteel", "amount": 90 },
+  "temperature": 14000,
+  "output": "hyper_tcon:cyansteel"
+}

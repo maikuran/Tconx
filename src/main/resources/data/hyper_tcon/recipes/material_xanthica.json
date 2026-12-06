@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "hyper_tcon:xanthica_ingot"
+  },
+  "value": 1,
+  "material": "hyper_tcon:xanthica"
+}

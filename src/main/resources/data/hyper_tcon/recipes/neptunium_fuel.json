@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:melting_fuel",
+  "fluid": {
+    "fluid": "hyper_tcon:molten_neptunium",
+    "amount": 50
+  },
+  "duration": 11400,
+  "temperature": 30000,
+  "rate": 35
+}

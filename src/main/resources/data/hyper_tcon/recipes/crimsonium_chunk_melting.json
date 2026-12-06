@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:crimsonium_chunk" },
+  "time": 120,
+  "result": { "fluid": "hyper_tcon:molten_crimsonium", "amount": 90 },
+  "temperature": 1450
+}

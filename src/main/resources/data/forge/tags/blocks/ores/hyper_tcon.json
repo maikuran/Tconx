@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "hyper_tcon:crimsonium_ore",
+    "hyper_tcon:sunmetal_ore",
+    "hyper_tcon:xanthica_ore",
+    "hyper_tcon:bloomgreen_ore",
+    "hyper_tcon:cyansteel_ore",
+    "hyper_tcon:neptunium_ore",
+    "hyper_tcon:violedium_ore",
+    "hyper_tcon:supremium_ore"
+  ]
+}

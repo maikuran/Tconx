@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:neptunium_ingot" },
+  "time": 80,
+  "result": { "fluid": "hyper_tcon:molten_neptunium", "amount": 90 },
+  "temperature": 22000
+}

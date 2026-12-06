@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:crimsonium_nugget" },
+  "time": 40,
+  "result": { "fluid": "hyper_tcon:molten_crimsonium", "amount": 10 },
+  "temperature": 1450
+}

@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:supremium_block" },
+  "time": 180,
+  "result": { "fluid": "hyper_tcon:molten_supremium", "amount": 810 },
+  "temperature": 36000
+}

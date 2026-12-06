@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:cyansteel_nugget" },
+  "time": 40,
+  "result": { "fluid": "hyper_tcon:molten_cyansteel", "amount": 10 },
+  "temperature": 14000
+}

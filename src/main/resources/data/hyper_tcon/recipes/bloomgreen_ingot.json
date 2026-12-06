@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CPC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "hyper_tcon:nether_star_chunk"
+    },
+    "P": {
+      "item": "hyper_tcon:xanthica_ingot"
+    }
+  },
+  "result": {
+    "item": "hyper_tcon:bloomgreen_ingot",
+    "count": 1
+  }
+}

@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="hyper_tcon"
+version="1.0.0"
+displayName="Hyper TCon Materials"
+authors="Sakalti"
+description='''Eight absurdly powerful Tinkers' Construct materials, ten crippling hit debuffs, custom ores, ingots, blocks and escalating recipes.'''
+[[dependencies.hyper_tcon]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.hyper_tcon]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.hyper_tcon]]
+modId="tconstruct"
+mandatory=true
+versionRange="[3.9.0,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.hyper_tcon]]
+modId="mantle"
+mandatory=true
+versionRange="[1.11.0,)"
+ordering="AFTER"
+side="BOTH"

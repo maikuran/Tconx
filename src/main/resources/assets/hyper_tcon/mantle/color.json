@@ -1,0 +1,18 @@
+{
+  "material.hyper_tcon.crimsonium": "#B51F36",
+  "material.hyper_tcon.sunmetal": "#FFD45A",
+  "material.hyper_tcon.xanthica": "#E6B8FF",
+  "material.hyper_tcon.bloomgreen": "#53D65C",
+  "material.hyper_tcon.cyansteel": "#35D9D0",
+  "material.hyper_tcon.neptunium": "#267BCE",
+  "material.hyper_tcon.violedium": "#A64CFF",
+  "material.hyper_tcon.supremium": "#FF315F",
+  "harvest_tier.hyper_tcon.crimsonium": "#B51F36",
+  "harvest_tier.hyper_tcon.sunmetal": "#FFD45A",
+  "harvest_tier.hyper_tcon.xanthica": "#E6B8FF",
+  "harvest_tier.hyper_tcon.bloomgreen": "#53D65C",
+  "harvest_tier.hyper_tcon.cyansteel": "#35D9D0",
+  "harvest_tier.hyper_tcon.neptunium": "#267BCE",
+  "harvest_tier.hyper_tcon.violedium": "#A64CFF",
+  "harvest_tier.hyper_tcon.supremium": "#FF315F"
+}

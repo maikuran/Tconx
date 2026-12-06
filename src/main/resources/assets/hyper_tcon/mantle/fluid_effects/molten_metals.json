@@ -1,0 +1,8 @@
+{
+  "tag": "forge:molten_hyper_tcon",
+  "units": [
+    { "key": "gui.hyper_tcon.fluid.block", "needed": 810 },
+    { "key": "gui.hyper_tcon.fluid.ingot", "needed": 90 },
+    { "key": "gui.hyper_tcon.fluid.nugget", "needed": 10 }
+  ]
+}

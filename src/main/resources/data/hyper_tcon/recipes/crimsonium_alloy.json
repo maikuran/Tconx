@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    { "tag": "forge:molten_netherite", "amount": 90 },
+    { "tag": "forge:molten_gold", "amount": 90 }
+  ],
+  "result": { "fluid": "hyper_tcon:molten_crimsonium", "amount": 90 },
+  "temperature": 1450
+}

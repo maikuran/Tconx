@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "hyper_tcon:violedium_ingot" },
+  "time": 80,
+  "result": { "fluid": "hyper_tcon:molten_violedium", "amount": 90 },
+  "temperature": 30000
+}

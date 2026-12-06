@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:melting_fuel",
+  "fluid": {
+    "fluid": "hyper_tcon:molten_bloomgreen",
+    "amount": 50
+  },
+  "duration": 7800,
+  "temperature": 14000,
+  "rate": 25
+}

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "hyper_tcon:xanthica_ore"
+  },
+  "time": 120,
+  "result": {
+    "fluid": "hyper_tcon:molten_xanthica",
+    "amount": 180
+  },
+  "temperature": 5200
+}

@@ -1,0 +1,6 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": { "fluid": "hyper_tcon:molten_neptunium", "amount": 90 },
+  "temperature": 22000,
+  "output": "hyper_tcon:neptunium"
+}

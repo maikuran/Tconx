@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hyper_tcon:xanthica_ore"
+  },
+  "result": "hyper_tcon:xanthica_ingot",
+  "experience": 12.0,
+  "cookingtime": 100
+}

@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "hyper_tcon:item/nether_star_chunk" }
+}

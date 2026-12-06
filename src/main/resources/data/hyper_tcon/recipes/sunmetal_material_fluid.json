@@ -1,0 +1,6 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": { "fluid": "hyper_tcon:molten_sunmetal", "amount": 90 },
+  "temperature": 2700,
+  "output": "hyper_tcon:sunmetal"
+}

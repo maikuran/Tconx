@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:melting_fuel",
+  "fluid": {
+    "fluid": "hyper_tcon:molten_sunmetal",
+    "amount": 50
+  },
+  "duration": 4200,
+  "temperature": 5200,
+  "rate": 15
+}

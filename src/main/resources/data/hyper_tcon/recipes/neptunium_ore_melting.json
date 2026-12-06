@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "hyper_tcon:neptunium_ore"
+  },
+  "time": 120,
+  "result": {
+    "fluid": "hyper_tcon:molten_neptunium",
+    "amount": 180
+  },
+  "temperature": 22000
+}

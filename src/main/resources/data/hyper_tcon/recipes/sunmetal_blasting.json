@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hyper_tcon:sunmetal_ore"
+  },
+  "result": "hyper_tcon:sunmetal_ingot",
+  "experience": 10.0,
+  "cookingtime": 100
+}

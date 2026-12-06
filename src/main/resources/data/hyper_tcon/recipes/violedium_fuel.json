@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:melting_fuel",
+  "fluid": {
+    "fluid": "hyper_tcon:molten_violedium",
+    "amount": 50
+  },
+  "duration": 13200,
+  "temperature": 36000,
+  "rate": 40
+}
