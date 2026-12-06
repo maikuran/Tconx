@@ -11,6 +11,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -170,10 +171,6 @@ public class HyperTCon {
                             .build()
             );
 
-    // =====================================================
-    // Persistent Data Keys
-    // =====================================================
-
     private static final String SUPREMIUM_KILL_MARKER =
             "hyper_tcon_supremium_kill";
 
@@ -181,7 +178,7 @@ public class HyperTCon {
             "hyper_tcon_supremium_armor";
 
     // =====================================================
-    // Registration Helpers
+    // Registration
     // =====================================================
 
     @SuppressWarnings("unchecked")
@@ -191,7 +188,6 @@ public class HyperTCon {
                 new RegistryObject[MATERIALS.length];
 
         for (int i = 0; i < MATERIALS.length; i++) {
-
             String material = MATERIALS[i];
 
             result[i] = ITEMS.register(
@@ -210,7 +206,6 @@ public class HyperTCon {
                 new RegistryObject[MATERIALS.length];
 
         for (int i = 0; i < MATERIALS.length; i++) {
-
             String material = MATERIALS[i];
 
             result[i] = BLOCKS.register(
@@ -234,7 +229,6 @@ public class HyperTCon {
                 new RegistryObject[MATERIALS.length];
 
         for (int i = 0; i < MATERIALS.length; i++) {
-
             String material = MATERIALS[i];
 
             result[i] = BLOCKS.register(
@@ -262,13 +256,9 @@ public class HyperTCon {
 
             final int index = i;
 
-            String name;
-
-            if (blocks == STORAGE_BLOCKS) {
-                name = MATERIALS[i] + "_block";
-            } else {
-                name = MATERIALS[i] + "_ore";
-            }
+            String name = blocks == STORAGE_BLOCKS
+                    ? MATERIALS[i] + "_block"
+                    : MATERIALS[i] + "_ore";
 
             result[index] = ITEMS.register(
                     name,
@@ -304,7 +294,6 @@ public class HyperTCon {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-
         event.enqueueWork(HyperMiningTiers::register);
     }
 
@@ -326,7 +315,6 @@ public class HyperTCon {
             String path = id.getPath();
 
             for (int i = 0; i < MATERIALS.length; i++) {
-
                 if (path.contains(MATERIALS[i])) {
                     return i;
                 }
@@ -336,7 +324,6 @@ public class HyperTCon {
         CompoundTag tag = stack.getTag();
 
         if (tag != null) {
-
             int tier = findMaterialInTag(tag);
 
             if (tier >= 0) {
@@ -356,14 +343,12 @@ public class HyperTCon {
                 String lower = key.toLowerCase(Locale.ROOT);
 
                 for (int i = 0; i < MATERIALS.length; i++) {
-
                     if (lower.contains(MATERIALS[i])) {
                         return i;
                     }
                 }
 
-                int result =
-                        findMaterialInTag(compound.get(key));
+                int result = findMaterialInTag(compound.get(key));
 
                 if (result >= 0) {
                     return result;
@@ -375,8 +360,7 @@ public class HyperTCon {
 
             for (int i = 0; i < list.size(); i++) {
 
-                int result =
-                        findMaterialInTag(list.get(i));
+                int result = findMaterialInTag(list.get(i));
 
                 if (result >= 0) {
                     return result;
@@ -393,7 +377,6 @@ public class HyperTCon {
 
                 if (value.contains(MODID + ":" + MATERIALS[i])
                         || value.contains(MATERIALS[i])) {
-
                     return i;
                 }
             }
@@ -420,9 +403,9 @@ public class HyperTCon {
             return player;
         }
 
-        if (direct != null
-                && direct.getOwner() instanceof Player player) {
-
+        // Forge 1.20.1: Projectileから所有者を取得
+        if (direct instanceof Projectile projectile
+                && projectile.getOwner() instanceof Player player) {
             return player;
         }
 
@@ -473,13 +456,11 @@ public class HyperTCon {
                 || path.contains("armor"));
     }
 
-    public static boolean hasFullSupremiumArmor(
-            LivingEntity entity) {
+    public static boolean hasFullSupremiumArmor(LivingEntity entity) {
 
         int count = 0;
 
         for (ItemStack stack : entity.getArmorSlots()) {
-
             if (isSupremiumArmorPiece(stack)) {
                 count++;
             }
@@ -488,21 +469,17 @@ public class HyperTCon {
         return count >= 4;
     }
 
-    private static boolean isSupremiumProtected(
-            LivingEntity entity) {
+    private static boolean isSupremiumProtected(LivingEntity entity) {
 
         return hasFullSupremiumArmor(entity)
-                || entity.getPersistentData()
-                .getBoolean(ARMOR_MARKER);
+                || entity.getPersistentData().getBoolean(ARMOR_MARKER);
     }
 
     // =====================================================
     // Tier Effects
     // =====================================================
 
-    private static void applyTierEffects(
-            LivingEntity target,
-            int tier) {
+    private static void applyTierEffects(LivingEntity target, int tier) {
 
         if (tier < 0 || tier >= MATERIALS.length) {
             return;
@@ -521,10 +498,8 @@ public class HyperTCon {
         LivingEntity target = event.getEntity();
 
         if (isSupremiumProtected(target)) {
-
             event.setCanceled(true);
             target.setHealth(target.getMaxHealth());
-
             return;
         }
 
@@ -545,10 +520,8 @@ public class HyperTCon {
         LivingEntity target = event.getEntity();
 
         if (isSupremiumProtected(target)) {
-
             event.setCanceled(true);
             target.setHealth(target.getMaxHealth());
-
             return;
         }
 
@@ -560,17 +533,14 @@ public class HyperTCon {
 
         applyTierEffects(target, tier);
 
-        // Supremium: Instant Kill
         if (tier == 7) {
 
             target.getPersistentData().putBoolean(
-                    SUPREMIUM_KILL_MARKER,
-                    true
+                    SUPREMIUM_KILL_MARKER, true
             );
 
             event.setAmount(Float.MAX_VALUE);
             target.setHealth(0.0F);
-
             return;
         }
 
@@ -593,7 +563,6 @@ public class HyperTCon {
         LivingEntity target = event.getEntity();
 
         if (isSupremiumProtected(target)) {
-
             event.setCanceled(true);
             target.setHealth(target.getMaxHealth());
         }
@@ -609,7 +578,6 @@ public class HyperTCon {
         LivingEntity target = event.getEntity();
 
         if (isSupremiumProtected(target)) {
-
             event.setCanceled(true);
             target.setHealth(target.getMaxHealth());
         }
@@ -626,16 +594,12 @@ public class HyperTCon {
 
         if (!target.getPersistentData().getBoolean(
                 SUPREMIUM_KILL_MARKER)) {
-
             return;
         }
 
-        target.getPersistentData().remove(
-                SUPREMIUM_KILL_MARKER
-        );
+        target.getPersistentData().remove(SUPREMIUM_KILL_MARKER);
 
         if (target.level() instanceof ServerLevel serverLevel) {
-
             serverLevel.getServer().execute(target::discard);
         }
     }
@@ -655,13 +619,9 @@ public class HyperTCon {
 
         if (hasFullSupremiumArmor(entity)) {
 
-            entity.getPersistentData().putBoolean(
-                    ARMOR_MARKER,
-                    true
-            );
+            entity.getPersistentData().putBoolean(ARMOR_MARKER, true);
 
             if (entity.getHealth() < entity.getMaxHealth()) {
-
                 entity.setHealth(entity.getMaxHealth());
             }
 
