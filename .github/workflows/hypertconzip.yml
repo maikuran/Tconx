@@ -19,6 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: true
+          ref: hypertcon
 
       - name: Extract The Solar ZIP
         shell: bash
