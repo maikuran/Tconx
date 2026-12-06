@@ -2,6 +2,9 @@ name: Build Mod!
 
 on:
   workflow_dispatch:
+  tags:
+      - 'v1.3'  # タグが push されたときにも実行
+
   push:
     branches:
       - hypertcon
