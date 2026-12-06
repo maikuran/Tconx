@@ -1,3 +1,4 @@
+```gradle
 plugins {
     id 'net.minecraftforge.gradle' version '6.0.24'
     id 'java'
@@ -11,9 +12,9 @@ sourceSets {
     }
 }
 
-group = 'com.sakalti'
-archivesBaseName = 'sakalti'
-version = '1.2.7'
+group = 'com.sakalti.hypertcon'
+archivesBaseName = 'HyperTConMaterials'
+version = '1.0.0'
 
 java {
     toolchain {
@@ -53,17 +54,15 @@ repositories {
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.5'
     compileOnly fg.deobf("curse.maven:mantle-74924:8809819")
-    
-    // Tinkers' Construct を最新版に更新
     compileOnly fg.deobf("curse.maven:tinkers-construct-74072:8944121")
 }
 
 jar {
     manifest {
         attributes(
-            'Specification-Title': 'sakalti',
+            'Specification-Title': 'hyper_tcon',
             'Specification-Vendor': 'sakalti',
-            'Specification-Version': '1.2.6',
+            'Specification-Version': '1.0.0',
             'Implementation-Title': project.name,
             'Implementation-Version': project.version,
             'Implementation-Vendor': 'sakalti'
@@ -74,3 +73,4 @@ jar {
 processResources {
     duplicatesStrategy = 'INCLUDE'
 }
+```
