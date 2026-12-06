@@ -42,4 +42,4 @@ jobs:
           tag_name: v1.3
           files: build/libs/*.jar
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
