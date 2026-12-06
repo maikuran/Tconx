@@ -5,8 +5,7 @@ on:
   push:
     branches:
       -　hypertcon
-    tags:
-      - 'v1.3'  # タグが push されたときにも実行
+    
 
 jobs:
   build:
