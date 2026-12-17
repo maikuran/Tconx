@@ -20,7 +20,7 @@ jobs:
 
       - name: Extract ZIP archive directly to root
         run: |
-          ZIP_FILE="HyperTConMaterials-Forge-1.20.1 (1).zip"
+          ZIP_FILE="HyperTConMaterials-Forge-1.20.1-src-workflows-Final.zip"
           if [ ! -f "$ZIP_FILE" ]; then
             echo "Error: '$ZIP_FILE' が見つかりません。"
             exit 1
